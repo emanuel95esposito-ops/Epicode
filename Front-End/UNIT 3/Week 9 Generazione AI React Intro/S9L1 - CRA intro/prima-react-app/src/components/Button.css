@@ -1,0 +1,10 @@
+.button {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #c084fc;
+  background: rgba(192, 132, 252, 0.15);
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  cursor: pointer;
+}

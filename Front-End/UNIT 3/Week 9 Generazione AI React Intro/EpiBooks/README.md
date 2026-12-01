@@ -24,12 +24,14 @@ da un file JSON, con tre criteri di ordinamento.
 ```
 src/
 ├── components/
-│   ├── BookList.jsx    griglia e ordinamenti (componente a classe con state)
-│   ├── Footer.jsx
-│   ├── Navigation.jsx
-│   └── Welcome.jsx
+│   ├── fixedComponents/    componenti statici, sempre uguali
+│   │   ├── Footer.jsx
+│   │   ├── Navigation.jsx
+│   │   └── Welcome.jsx
+│   ├── BookList.css
+│   └── BookList.jsx        griglia e ordinamenti (componente a classe con state)
 ├── data/
-│   └── fantasy.json    150 libri: asin, title, img, price, category
+│   └── fantasy.json        150 libri: asin, title, img, price, category
 ├── App.jsx
 └── main.jsx
 ```

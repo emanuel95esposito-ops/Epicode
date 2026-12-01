@@ -1,8 +1,8 @@
 import './App.css';
 import BookList from './components/BookList.jsx';
-import Footer from './components/Footer.jsx';
-import Navigation from './components/Navigation.jsx';
-import Welcome from './components/Welcome.jsx';
+import Footer from './components/fixedComponents/Footer.jsx';
+import Navigation from './components/fixedComponents/Navigation.jsx';
+import Welcome from './components/fixedComponents/Welcome.jsx';
 
 function App() {
   return (

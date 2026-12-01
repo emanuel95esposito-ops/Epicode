@@ -1,8 +1,8 @@
 import './App.css';
 import Button from './components/Button.jsx';
 import Image from './components/Image.jsx';
-import reactLogo from './assets/reactLogo.png';
-import webDev from './assets/webDev.png';
+import reactLogo from './assets/img/reactLogo.png';
+import webDev from './assets/img/webDev.png';
 
 const App = () => {
 	return (

@@ -1,16 +1,42 @@
-# React + Vite
+# EpiBooks
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Esercizio della Settimana 9, Giorno 2 del percorso Front-End EPICODE.
 
-Currently, two official plugins are available:
+Negozio di libri online in React: il catalogo viene generato dinamicamente
+da un file JSON, con tre criteri di ordinamento.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Traccia
 
-## React Compiler
+1. Creare una nuova app chiamata EpiBooks
+2. Installare `bootstrap` e `react-bootstrap`
+3. Componenti statici per Navbar, Footer e sezione di benvenuto
+4. Componente che genera la griglia di copertine con `.map()` su un file JSON
+5. Tre ordinamenti tramite button: Titolo, Prezzo ascendente, Prezzo discendente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+- React 19
+- Vite 8
+- Bootstrap 5.3 + React Bootstrap 2.10
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Struttura
+
+```
+src/
+├── components/
+│   ├── BookList.jsx    griglia e ordinamenti (componente a classe con state)
+│   ├── Footer.jsx
+│   ├── Navigation.jsx
+│   └── Welcome.jsx
+├── data/
+│   └── fantasy.json    150 libri: asin, title, img, price, category
+├── App.jsx
+└── main.jsx
+```
+
+## Avvio
+
+```bash
+npm install
+npm run dev
+```

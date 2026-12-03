@@ -7,7 +7,7 @@ import {
 	ListGroup,
 	Spinner,
 } from 'react-bootstrap';
-import { COMMENTS_URL, authHeaders } from '../data/api.js';
+import { COMMENTS_URL, TOKEN, authHeaders } from '../data/api.js';
 
 const initialComment = { comment: '', rate: '1' };
 
@@ -24,6 +24,13 @@ class CommentArea extends Component {
 	controller = null;
 
 	getComments = async () => {
+		if (!TOKEN) {
+			this.setState({
+				fetchError:
+					'manca VITE_API_TOKEN nel file .env (poi riavvia npm run dev)',
+			});
+			return;
+		}
 		this.controller?.abort();
 		this.controller = new AbortController();
 		const { signal } = this.controller;
@@ -123,12 +130,6 @@ class CommentArea extends Component {
 		this.getComments();
 	}
 
-	componentDidUpdate(prevProps) {
-		if (prevProps.asin !== this.props.asin) {
-			this.getComments();
-		}
-	}
-
 	componentWillUnmount() {
 		this.controller?.abort();
 	}
@@ -139,8 +140,6 @@ class CommentArea extends Component {
 
 		return (
 			<section className='mt-4'>
-				<h2 className='h5'>Recensioni</h2>
-
 				<Form onSubmit={this.handleSubmit} className='mb-3'>
 					<Form.Group className='mb-2' controlId='comment'>
 						<Form.Label>La tua recensione</Form.Label>
@@ -179,6 +178,7 @@ class CommentArea extends Component {
 						</Alert>
 					)}
 				</Form>
+				<h3 className='h6 mt-3'>Recensioni</h3>
 
 				{isLoading && (
 					<Spinner animation='border' role='status'>

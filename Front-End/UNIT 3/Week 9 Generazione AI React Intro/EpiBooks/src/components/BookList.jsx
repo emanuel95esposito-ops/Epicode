@@ -7,7 +7,6 @@ import {
 	Form,
 	Row,
 } from 'react-bootstrap';
-import CommentArea from './CommentArea.jsx';
 import books from '../data/fantasy.json';
 import SingleBook from './SingleBook.jsx';
 import './BookList.css';
@@ -23,11 +22,10 @@ class BookList extends Component {
 		order: 'title',
 		query: '',
 		maxPrice: '',
-		selectedAsin: null,
 	};
 
 	render() {
-		const { order, query, maxPrice, selectedAsin } = this.state;
+		const { order, query, maxPrice } = this.state;
 
 		const filteredBooks = books.filter((book) => {
 			const matchTitle = book.title.toLowerCase().includes(query.toLowerCase());
@@ -94,18 +92,11 @@ class BookList extends Component {
 
 				<Row className='g-3'>
 					{sortedBooks.map((book) => (
-						<Col
-							xs={12}
-							md={6}
-							lg={3}
-							key={book.asin}
-							onClick={() => this.setState({ selectedAsin: book.asin })}
-						>
-							<SingleBook book={book} selected={book.asin === selectedAsin} />
+						<Col xs={12} md={6} lg={3} key={book.asin}>
+							<SingleBook book={book} />
 						</Col>
 					))}
 				</Row>
-				{selectedAsin && <CommentArea asin={selectedAsin} />}
 			</Container>
 		);
 	}

@@ -5,9 +5,8 @@ iniziato al Giorno 2.
 
 Negozio di libri online in React: il catalogo viene generato dinamicamente
 da un file JSON, con ricerca per titolo, filtro per prezzo massimo e tre
-criteri di ordinamento.
-
-## Traccia
+criteri di ordinamento. Selezionando un libro si leggono, si scrivono e si
+eliminano le recensioni, lette da un'API remota.
 
 ## Traccia
 
@@ -26,6 +25,14 @@ criteri di ordinamento.
 3. Implementare filtri in tempo reale (ricerca e filtro prezzi)
 4. Utilizzo dello state
 
+### Giorno 4 — Data fetching
+
+1. Aggiungere all'interfaccia nuove sezioni per leggere e scrivere una recensione
+2. Recuperare le recensioni dei libri selezionati con una chiamata GET
+3. Implementare una chiamata POST per salvare nuove recensioni (e verificare il
+   token di autorizzazione)
+4. EXTRA: permettere all'utente di eliminare una recensione e migliorare la UX
+
 ## Stack
 
 - React 19
@@ -42,14 +49,27 @@ src/
 │   │   ├── Navigation.jsx
 │   │   └── Welcome.jsx
 │   ├── BookList.css
-│   ├── BookList.jsx        filtri, ordinamenti e griglia (componente a classe con state)
+│   ├── BookList.jsx        filtri, ordinamenti, griglia e libro selezionato
+│   ├── CommentArea.jsx     recensioni del libro selezionato: GET, POST e DELETE
 │   └── SingleBook.jsx      la singola card, riceve il libro via props
 ├── data/
+│   ├── api.js              URL dell'API e header di autorizzazione
 │   └── fantasy.json        150 libri: asin, title, img, price, category
 ├── App.jsx
 └── main.jsx
 
 ```
+## Configurazione
+
+Le recensioni arrivano dall'API del corso, che richiede un token personale.
+Copia `.env.example` in `.env` e incolla il tuo token:
+
+```
+VITE_API_TOKEN=il-tuo-token
+```
+
+`.env` è escluso dal versionamento: il token non va mai committato. Vite legge
+il file solo all'avvio, quindi dopo averlo modificato riavvia `npm run dev`.
 
 ## Avvio
 

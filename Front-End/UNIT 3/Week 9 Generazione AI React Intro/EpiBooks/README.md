@@ -5,8 +5,9 @@ iniziato al Giorno 2.
 
 Negozio di libri online in React: il catalogo viene generato dinamicamente
 da un file JSON, con ricerca per titolo, filtro per prezzo massimo e tre
-criteri di ordinamento. Selezionando un libro si leggono, si scrivono e si
-eliminano le recensioni, lette da un'API remota.
+criteri di ordinamento. Cliccando una copertina si apre una modale con le
+recensioni del libro, lette da un'API remota, che si possono aggiungere ed
+eliminare.
 
 ## Traccia
 
@@ -32,6 +33,8 @@ eliminano le recensioni, lette da un'API remota.
 3. Implementare una chiamata POST per salvare nuove recensioni (e verificare il
    token di autorizzazione)
 4. EXTRA: permettere all'utente di eliminare una recensione e migliorare la UX
+5. Oltre alla traccia: le recensioni si aprono in una modale per libro, invece
+che in una sezione sotto la griglia.
 
 ## Stack
 
@@ -49,16 +52,16 @@ src/
 │   │   ├── Navigation.jsx
 │   │   └── Welcome.jsx
 │   ├── BookList.css
-│   ├── BookList.jsx        filtri, ordinamenti, griglia e libro selezionato
-│   ├── CommentArea.jsx     recensioni del libro selezionato: GET, POST e DELETE
-│   └── SingleBook.jsx      la singola card, riceve il libro via props
+│   ├── BookList.jsx        filtri, ordinamenti e griglia delle copertine
+│   ├── CommentArea.jsx     recensioni del libro aperto: GET, POST e DELETE
+│   └── SingleBook.jsx      la card e la modale con le sue recensioni
 ├── data/
 │   ├── api.js              URL dell'API e header di autorizzazione
 │   └── fantasy.json        150 libri: asin, title, img, price, category
 ├── App.jsx
 └── main.jsx
-
 ```
+
 ## Configurazione
 
 Le recensioni arrivano dall'API del corso, che richiede un token personale.

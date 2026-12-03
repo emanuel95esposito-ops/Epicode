@@ -5,9 +5,9 @@ const euro = new Intl.NumberFormat('it-IT', {
 	currency: 'EUR',
 });
 
-const SingleBook = ({ book }) => {
+const SingleBook = ({ book, selected }) => {
 	return (
-		<Card className='h-100'>
+		<Card className={selected ? 'h-100 border-danger border-3' : 'h-100'}>
 			<Card.Img variant='top' src={book.img} className='book-cover' />
 			<Card.Body>
 				<Card.Title className='h6'>{book.title}</Card.Title>

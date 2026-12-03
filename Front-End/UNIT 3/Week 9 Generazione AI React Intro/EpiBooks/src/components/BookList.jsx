@@ -1,5 +1,13 @@
 import { Component } from 'react';
-import { Button, ButtonGroup, Col, Container, Form, Row } from 'react-bootstrap';
+import {
+	Button,
+	ButtonGroup,
+	Col,
+	Container,
+	Form,
+	Row,
+} from 'react-bootstrap';
+import CommentArea from './CommentArea.jsx';
 import books from '../data/fantasy.json';
 import SingleBook from './SingleBook.jsx';
 import './BookList.css';
@@ -15,18 +23,15 @@ class BookList extends Component {
 		order: 'title',
 		query: '',
 		maxPrice: '',
+		selectedAsin: null,
 	};
 
 	render() {
-
-		const { order, query, maxPrice } = this.state;
+		const { order, query, maxPrice, selectedAsin } = this.state;
 
 		const filteredBooks = books.filter((book) => {
-			const matchTitle = book.title
-				.toLowerCase()
-				.includes(query.toLowerCase());
-			const matchPrice =
-				maxPrice === '' || book.price <= Number(maxPrice);
+			const matchTitle = book.title.toLowerCase().includes(query.toLowerCase());
+			const matchPrice = maxPrice === '' || book.price <= Number(maxPrice);
 			return matchTitle && matchPrice;
 		});
 
@@ -83,16 +88,24 @@ class BookList extends Component {
 				</ButtonGroup>
 
 				<p className='text-secondary small'>
-					{filteredBooks.length} {filteredBooks.length === 1 ? 'libro trovato' : 'libri trovati'}
+					{filteredBooks.length}{' '}
+					{filteredBooks.length === 1 ? 'libro trovato' : 'libri trovati'}
 				</p>
 
 				<Row className='g-3'>
 					{sortedBooks.map((book) => (
-						<Col xs={12} md={6} lg={3} key={book.asin}>
-							<SingleBook book={book} />
+						<Col
+							xs={12}
+							md={6}
+							lg={3}
+							key={book.asin}
+							onClick={() => this.setState({ selectedAsin: book.asin })}
+						>
+							<SingleBook book={book} selected={book.asin === selectedAsin} />
 						</Col>
 					))}
 				</Row>
+				{selectedAsin && <CommentArea asin={selectedAsin} />}
 			</Container>
 		);
 	}

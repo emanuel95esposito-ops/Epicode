@@ -1,0 +1,1 @@
+export const APIURL = 'https://striveschool-api.herokuapp.com/api/reservation/';

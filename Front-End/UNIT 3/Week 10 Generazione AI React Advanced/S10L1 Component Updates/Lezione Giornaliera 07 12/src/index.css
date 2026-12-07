@@ -1,0 +1,31 @@
+:root {
+  --bg: #12161c;
+  --panel: #1a2029;
+  --panel-alt: #212936;
+  --border: #2b3542;
+  --text: #e7ebf0;
+  --text-dim: #8b96a5;
+  --accent: #4fd1c5;
+  --accent-dim: #2c7a72;
+  --danger: #e6635a;
+  --ok: #6bbf7a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  padding: 32px 20px 80px;
+}
+
+code,
+pre {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.82rem;
+}

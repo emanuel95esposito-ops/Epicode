@@ -35,7 +35,12 @@ class CommentArea extends Component {
 		this.controller = new AbortController();
 		const { signal } = this.controller;
 
-		this.setState({ isLoading: true, fetchError: null });
+		this.setState({
+			isLoading: true,
+			fetchError: null,
+			newComment: initialComment,
+			saveError: null,
+		});
 
 		try {
 			const response = await fetch(COMMENTS_URL + this.props.asin, {
@@ -127,7 +132,15 @@ class CommentArea extends Component {
 	};
 
 	componentDidMount() {
-		this.getComments();
+		if (this.props.asin) {
+			this.getComments();
+		}
+	}
+
+	componentDidUpdate(prevProps) {
+		if (prevProps.asin !== this.props.asin && this.props.asin) {
+			this.getComments();
+		}
 	}
 
 	componentWillUnmount() {
@@ -135,6 +148,16 @@ class CommentArea extends Component {
 	}
 
 	render() {
+		const { asin } = this.props;
+
+		if (!asin) {
+			return (
+				<p className='text-secondary'>
+					Seleziona un libro per leggerne le recensioni.
+				</p>
+			);
+		}
+
 		const { comments, isLoading, fetchError, newComment, isSaving, saveError } =
 			this.state;
 

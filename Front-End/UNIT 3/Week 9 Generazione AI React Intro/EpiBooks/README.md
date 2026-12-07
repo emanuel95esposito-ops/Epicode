@@ -1,12 +1,12 @@
 # EpiBooks
 
-Esercizio progressivo della Settimana 9 del percorso Front-End EPICODE,
-iniziato al Giorno 2.
+Esercizio progressivo del percorso Front-End EPICODE, iniziato alla Settimana 9,
+Giorno 2, e proseguito nella Settimana 10.
 
 Negozio di libri online in React: il catalogo viene generato dinamicamente
 da un file JSON, con ricerca per titolo, filtro per prezzo massimo e tre
-criteri di ordinamento. Cliccando una copertina si apre una modale con le
-recensioni del libro, lette da un'API remota, che si possono aggiungere ed
+criteri di ordinamento. Selezionando una copertina, le sue recensioni compaiono
+nella colonna a fianco, lette da un'API remota: si possono aggiungere ed
 eliminare.
 
 ## Traccia
@@ -33,8 +33,15 @@ eliminare.
 3. Implementare una chiamata POST per salvare nuove recensioni (e verificare il
    token di autorizzazione)
 4. EXTRA: permettere all'utente di eliminare una recensione e migliorare la UX
-5. Oltre alla traccia: le recensioni si aprono in una modale per libro, invece
-che in una sezione sotto la griglia.
+5. Oltre alla traccia: le recensioni si aprivano in una modale per libro; dal
+   Giorno 1 della Settimana 10 stanno in una colonna sempre visibile.
+
+### Settimana 10, Giorno 1 — Aggiornamento dei componenti
+
+1. Lasciare sempre visibile la sezione delle recensioni
+2. Usare l'id del libro selezionato per recuperare dinamicamente le nuove
+   recensioni tramite `componentDidUpdate`
+3. Usare l'id per continuare a salvare correttamente le nuove recensioni
 
 ## Stack
 
@@ -52,15 +59,19 @@ src/
 │   │   ├── Navigation.jsx
 │   │   └── Welcome.jsx
 │   ├── BookList.css
-│   ├── BookList.jsx        filtri, ordinamenti e griglia delle copertine
-│   ├── CommentArea.jsx     recensioni del libro aperto: GET, POST e DELETE
-│   └── SingleBook.jsx      la card e la modale con le sue recensioni
+│   ├── BookList.jsx        filtri, ordinamenti, griglia e colonna recensioni
+│   ├── CommentArea.jsx     recensioni del libro selezionato: GET, POST e DELETE
+│   └── SingleBook.jsx      la card di un libro, senza stato proprio
 ├── data/
 │   ├── api.js              URL dell'API e header di autorizzazione
 │   └── fantasy.json        150 libri: asin, title, img, price, category
 ├── App.jsx
 └── main.jsx
 ```
+
+La selezione del libro vive nello stato di `BookList`: `SingleBook` la riceve
+come prop `selected` e la cambia chiamando `onBookSelect`, `CommentArea` la
+riceve come `asin` e ricarica le recensioni in `componentDidUpdate`.
 
 ## Configurazione
 

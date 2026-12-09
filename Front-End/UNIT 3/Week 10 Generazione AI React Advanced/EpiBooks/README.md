@@ -1,9 +1,10 @@
 # EpiBooks — componenti a funzione
 
 Copia di `Week 9 Generazione AI React Intro/EpiBooks`, fatta per l'esercizio
-della Settimana 10, Giorno 2. Il punto di partenza e' identico all'originale,
-a componenti a classe: da qui i componenti vengono convertiti in funzioni con
-gli hook, senza cambiare nessuna funzionalita'.
+della Settimana 10, Giorno 2. Il punto di partenza era identico all'originale,
+a componenti a classe; qui sono stati convertiti tutti in componenti a funzione
+con gli hook, senza cambiare nessuna funzionalita'. L'originale a classi resta
+in `Week 9`, per poter confrontare i due approcci riga per riga.
 
 Negozio di libri online in React: il catalogo viene generato dinamicamente
 da un file JSON, con ricerca per titolo, filtro per prezzo massimo e tre
@@ -78,8 +79,28 @@ src/
 ```
 
 La selezione del libro vive nello stato di `BookList`: `SingleBook` la riceve
-come prop `selected` e la cambia chiamando `onBookSelect`, `CommentArea` la
-riceve come `asin` e ricarica le recensioni in `componentDidUpdate`.
+come prop `selected` e la cambia chiamando `setSelectedAsin`, `CommentArea` la
+riceve come `asin` e ricarica le recensioni quando cambia.
+
+## Hook usati
+
+- `useState`, dieci volte: quattro in `BookList` (ordinamento, ricerca, prezzo
+  massimo, libro selezionato) e sei in `CommentArea` (recensioni, caricamento,
+  errore di lettura, nuova recensione, invio in corso, errore di invio). Una
+  chiamata per valore e non un oggetto unico, perche' il setter degli hook
+  rimpiazza lo stato invece di unirlo come faceva `setState`.
+- `useEffect`, una volta sola, in `CommentArea`, con dipendenza `[asin]`. Da
+  solo sostituisce i tre metodi del ciclo di vita della versione a classi:
+  parte al montaggio e a ogni cambio di libro (`componentDidMount` e
+  `componentDidUpdate`), e la funzione che restituisce annulla la richiesta
+  ancora in corso (`componentWillUnmount`).
+- `key={selectedAsin}` su `CommentArea` non e' un hook, ma fa un lavoro che
+  altrimenti richiederebbe dello stato: cambiando chiave React ricostruisce il
+  componente da zero, quindi al cambio di libro il form riparte vuoto.
+
+I valori che si ricavano da altri non stanno nello stato e si calcolano a ogni
+render: l'elenco filtrato, quello ordinato, il bordo della card selezionata e
+l'avviso del token mancante.
 
 ## Configurazione
 

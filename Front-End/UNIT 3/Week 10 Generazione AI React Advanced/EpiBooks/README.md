@@ -1,7 +1,9 @@
-# EpiBooks
+# EpiBooks — componenti a funzione
 
-Esercizio progressivo del percorso Front-End EPICODE, iniziato alla Settimana 9,
-Giorno 2, e proseguito nella Settimana 10.
+Copia di `Week 9 Generazione AI React Intro/EpiBooks`, fatta per l'esercizio
+della Settimana 10, Giorno 2. Il punto di partenza e' identico all'originale,
+a componenti a classe: da qui i componenti vengono convertiti in funzioni con
+gli hook, senza cambiare nessuna funzionalita'.
 
 Negozio di libri online in React: il catalogo viene generato dinamicamente
 da un file JSON, con ricerca per titolo, filtro per prezzo massimo e tre
@@ -42,6 +44,12 @@ eliminare.
 2. Usare l'id del libro selezionato per recuperare dinamicamente le nuove
    recensioni tramite `componentDidUpdate`
 3. Usare l'id per continuare a salvare correttamente le nuove recensioni
+
+### Settimana 10, Giorno 2 — React Hooks
+
+1. Convertire ogni componente classe in un componente a funzione
+2. Utilizzare i React Hooks per mantenere intatte le funzionalita' correnti
+   dell'applicazione
 
 ## Stack
 

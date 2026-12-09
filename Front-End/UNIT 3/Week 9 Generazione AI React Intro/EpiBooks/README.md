@@ -1,7 +1,12 @@
-# EpiBooks
+# EpiBooks — componenti a classe
 
 Esercizio progressivo del percorso Front-End EPICODE, iniziato alla Settimana 9,
-Giorno 2, e proseguito nella Settimana 10.
+Giorno 2. Questa cartella si ferma qui: tutta la logica sta in componenti a
+classe, con `state`, `setState` e i metodi del ciclo di vita.
+
+La conversione a componenti a funzione con gli hook sta nella copia sotto
+`Week 10 Generazione AI React Advanced/EpiBooks`, cosi' i due approcci si
+possono confrontare riga per riga.
 
 Negozio di libri online in React: il catalogo viene generato dinamicamente
 da un file JSON, con ricerca per titolo, filtro per prezzo massimo e tre

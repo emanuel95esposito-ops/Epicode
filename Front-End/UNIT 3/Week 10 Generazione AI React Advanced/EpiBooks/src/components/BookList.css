@@ -1,0 +1,8 @@
+.book-cover {
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+}
+
+.card {
+	cursor: pointer;
+}

@@ -1,0 +1,14 @@
+body {
+	margin: 0;
+	font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.riga-offerta {
+	border: 1px solid #dee2e6;
+	border-radius: 0.5rem;
+}
+
+.stella {
+	font-size: 1.1rem;
+	line-height: 1;
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert, Container, Form, Spinner } from 'react-bootstrap';
 import { API_URL } from '../api';
 import Job from './Job';
@@ -8,25 +8,34 @@ const JobSearch = () => {
 	const [jobs, setJobs] = useState([]);
 	const [isLoading, setIsLoading] = useState(false);
 	const [fetchError, setFetchError] = useState(null);
+	// la richiesta in corso, per poterla annullare se ne parte un'altra
+	const controller = useRef(null);
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		if (!query.trim()) return;
+
+		// senza questo due invii ravvicinati lasciano due richieste aperte:
+		// la piu' lenta arriverebbe per ultima e sovrascriverebbe i risultati
+		controller.current?.abort();
+		const corrente = new AbortController();
+		controller.current = corrente;
 
 		setIsLoading(true);
 		setFetchError(null);
 		try {
 			const response = await fetch(
 				`${API_URL}?search=${encodeURIComponent(query)}&limit=20`,
+				{ signal: corrente.signal },
 			);
 			if (!response.ok)
 				throw new Error(`Errore nella ricerca: ${response.status}`);
 			const { data } = await response.json();
 			setJobs(data);
 		} catch (err) {
-			setFetchError(err.message);
+			if (err.name !== 'AbortError') setFetchError(err.message);
 		} finally {
-			setIsLoading(false);
+			if (!corrente.signal.aborted) setIsLoading(false);
 		}
 	};
 

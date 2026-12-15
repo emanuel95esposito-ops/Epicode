@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 const CustomNavbar = () => {
 	// useSelector: legge dallo store la sola fetta che serve, il numero dei preferiti
 	const numeroPreferiti = useSelector(
-		(state) => state.favourites.content.length,
+		(state) => state.favourites.list.length,
 	);
 
 	return (

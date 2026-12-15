@@ -3,16 +3,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { FaRegStar, FaStar } from 'react-icons/fa';
 import { addFavourite, removeFavourite } from '../redux/favouritesSlice';
 
-const FavouriteButton = ({ job }) => {
+const FavouriteButton = ({ companyName }) => {
 	// useDispatch: da' accesso a dispatch() per spedire le action
 	const dispatch = useDispatch();
 	const isPreferita = useSelector((state) =>
-		state.favourites.content.some((offerta) => offerta._id === job._id),
+		state.favourites.list.includes(companyName),
 	);
 
 	const handleClick = () => {
-		if (isPreferita) dispatch(removeFavourite(job._id));
-		else dispatch(addFavourite(job));
+		if (isPreferita) dispatch(removeFavourite(companyName));
+		else dispatch(addFavourite(companyName));
 	};
 
 	return (
@@ -21,7 +21,9 @@ const FavouriteButton = ({ job }) => {
 			className='stella p-0 text-warning text-decoration-none'
 			onClick={handleClick}
 			aria-label={
-				isPreferita ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'
+				isPreferita
+					? `Togli ${companyName} dai preferiti`
+					: `Aggiungi ${companyName} ai preferiti`
 			}
 			aria-pressed={isPreferita}
 		>

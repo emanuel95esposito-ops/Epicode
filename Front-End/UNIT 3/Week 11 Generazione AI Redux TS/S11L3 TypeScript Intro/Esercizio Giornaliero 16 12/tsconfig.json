@@ -1,0 +1,18 @@
+{
+	"compilerOptions": {
+		"rootDir": "assets/ts",
+		"outDir": "assets/js",
+
+		"target": "es2022",
+		"module": "es2022",
+		"moduleResolution": "bundler",
+		"lib": ["es2023", "dom", "dom.iterable"],
+
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+
+		"sourceMap": true,
+		"skipLibCheck": true
+	},
+	"include": ["assets/ts/**/*.ts"]
+}

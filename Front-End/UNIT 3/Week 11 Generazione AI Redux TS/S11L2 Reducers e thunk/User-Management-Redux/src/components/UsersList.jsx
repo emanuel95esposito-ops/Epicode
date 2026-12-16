@@ -1,15 +1,22 @@
-import {
-	Container,
-	Table,
-	Button,
-	Alert,
-	Form,
-} from 'react-bootstrap';
+import { useState } from 'react';
+import { Container, Table, Button, Alert, Form } from 'react-bootstrap';
 import FetchSpinner from './common/FetchSpinner';
 import FetchError from './common/FetchError';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useSearchParams } from 'react-router';
+import { deleteUsers } from '../modules/usersSlice';
+import { useUsers } from '../modules/useUsers';
 
-const UsersList = ({ users, isLoading, fetchError, onDelete }) => {
+const UsersList = () => {
+	const { users, isLoading, fetchError } = useUsers();
+
+	// Stato dell'eliminazione, da usersSlice
+	const { isDeleting, deleteError } = useSelector((state) => state.users);
+	const dispatch = useDispatch();
+
+	// Id delle righe selezionate, stato locale (serve solo qui)
+	const [checkedIds, setCheckedIds] = useState([]);
+
 	const [params, setParams] = useSearchParams();
 	const q = params.get('q') ?? '';
 
@@ -33,9 +40,24 @@ const UsersList = ({ users, isLoading, fetchError, onDelete }) => {
 		user.name.toLowerCase().includes(q.toLowerCase()),
 	);
 
+	// Cancellazione dopo una ricerca: include solo gli utenti visibili, per evitare di cancellare utenti non presenti nel filtro
+	const isToDelete = filteredUsers
+		.map((user) => user.id)
+		.filter((id) => checkedIds.includes(id));
+
+	// Toggle per inserire/rimuovere utenti dalla lista di cancellazione
+	const toggleUser = (id) => {
+		setCheckedIds((prevState) =>
+			prevState.includes(id)
+				? prevState.filter((checkedId) => checkedId !== id)
+				: [...prevState, id],
+		);
+	};
+
 	return (
 		<Container>
 			<h2>Elenco utenti</h2>
+			{deleteError && <FetchError error={deleteError} />}
 			<Form.Group className='mb-3' controlId='q'>
 				<Form.Label>Cerca per nome</Form.Label>
 				<Form.Control
@@ -48,6 +70,18 @@ const UsersList = ({ users, isLoading, fetchError, onDelete }) => {
 					}
 				/>
 			</Form.Group>
+
+			{/* Button per l'eliminazione multipla */}
+			<Button
+				variant='danger'
+				className='mb-3'
+				disabled={isDeleting || isToDelete.length === 0}
+				onClick={() => dispatch(deleteUsers(isToDelete))}
+			>
+				{isDeleting
+					? 'Eliminazione in corso'
+					: `Elimina ${isToDelete.length} utenti`}
+			</Button>
 			{filteredUsers.length === 0 ? (
 				<Alert variant='info'>Nessun utente presente</Alert>
 			) : (

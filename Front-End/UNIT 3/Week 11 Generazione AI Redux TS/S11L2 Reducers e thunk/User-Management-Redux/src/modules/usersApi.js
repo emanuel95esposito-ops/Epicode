@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import FETCH_URL from './api';
+import { FETCH_URL } from './api';
 
 // builder.query legge, parte da sola
 // builder.mutation modifica, parte all'onClick

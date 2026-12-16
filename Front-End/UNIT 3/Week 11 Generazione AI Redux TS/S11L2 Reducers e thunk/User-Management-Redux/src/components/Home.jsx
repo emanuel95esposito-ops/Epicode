@@ -1,5 +1,6 @@
 import { Container, Row, Col, Button, Card } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
+import { useUsers } from '../modules/useUsers';
 
 const features = [
 	{
@@ -12,7 +13,7 @@ const features = [
 		icon: '🔎',
 		title: 'Cerca un utente',
 		text: 'Filtra la lista per nome',
-		path: '/users?q=1e',
+		path: '/users?q=',
 	},
 	{
 		icon: '➕',
@@ -24,13 +25,15 @@ const features = [
 
 const Home = ({ userCount }) => {
 	const navigate = useNavigate();
+	const { users } = useUsers();
 
 	return (
 		<Container>
 			<div className='text-center mb-3'>
 				<h1>App gestione utenti</h1>
 				<p>
-					Utenti attualmente registrati: <strong>{userCount}</strong>
+					Utenti attualmente registrati:{' '}
+					<strong>{users.length}</strong>
 				</p>
 			</div>
 			<Row className='g-3'>

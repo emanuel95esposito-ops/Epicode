@@ -1,0 +1,23 @@
+{
+  "name": "fs0326-w11d3",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/dadegi/FS0326-W11D3#readme",
+  "bugs": {
+    "url": "https://github.com/dadegi/FS0326-W11D3/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dadegi/FS0326-W11D3.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

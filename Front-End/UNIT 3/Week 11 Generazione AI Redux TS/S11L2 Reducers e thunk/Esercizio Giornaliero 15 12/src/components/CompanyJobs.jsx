@@ -1,40 +1,22 @@
-import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import { Alert, Container, Spinner } from 'react-bootstrap';
-import { API_URL } from '../api';
+import { useGetJobsByCompanyQuery } from '../redux/jobsApi';
 import Job from './Job';
 
 const CompanyJobs = () => {
 	const { companyName } = useParams();
-	const [jobs, setJobs] = useState([]);
-	const [isLoading, setIsLoading] = useState(false);
-	const [fetchError, setFetchError] = useState(null);
+	// l'hook fa tutto: parte da solo, rifa' la richiesta quando cambia
+	// companyName e tiene in cache quello che ha gia' scaricato
+	const {
+		data: jobs = [],
+		isLoading,
+		error,
+	} = useGetJobsByCompanyQuery(companyName);
 
-	useEffect(() => {
-		const controller = new AbortController();
-
-		const loadData = async () => {
-			setIsLoading(true);
-			setFetchError(null);
-			try {
-				const response = await fetch(
-					`${API_URL}?company=${encodeURIComponent(companyName)}`,
-					{ signal: controller.signal },
-				);
-				if (!response.ok)
-					throw new Error(`Errore nel caricamento: ${response.status}`);
-				const { data } = await response.json();
-				setJobs(data);
-			} catch (err) {
-				if (err.name !== 'AbortError') setFetchError(err.message);
-			} finally {
-				if (!controller.signal.aborted) setIsLoading(false);
-			}
-		};
-		loadData();
-
-		return () => controller.abort();
-	}, [companyName]);
+	// error non e' una stringa: e' { status, data } quando il server risponde
+	// male, { status: 'FETCH_ERROR', error } quando la rete non risponde
+	const fetchError =
+		error && (error.error ?? `Errore nel caricamento: ${error.status}`);
 
 	return (
 		<Container className='my-4'>

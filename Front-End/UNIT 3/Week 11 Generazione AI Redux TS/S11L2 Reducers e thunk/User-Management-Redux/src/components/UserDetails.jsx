@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import {
 	Container,
 	Card,
@@ -8,44 +7,19 @@ import {
 	Col,
 	Spinner,
 } from 'react-bootstrap';
+import { useDispatch } from 'react-redux';
 import FetchSpinner from './common/FetchSpinner';
 import { useParams, useNavigate, Link, replace } from 'react-router';
+import { deleteUsers } from '../modules/usersSlice';
+import { useUsers } from '../modules/useUsers';
+import FetchError from './common/FetchError';
+import UserNotFound from './common/UserNotFound';
 
-const UserDetails = ({ users, onDelete }) => {
-	const FETCH_URL = 'https://jsonplaceholder.typicode.com/users';
-
+const UserDetails = () => {
 	const { userId } = useParams();
 	const navigate = useNavigate();
-
-	const actualUser = users.find((user) => String(user.id) === userId);
-
-	const [remoteUser, setRemoteUser] = useState({ id: null, user: null });
-
-	useEffect(() => {
-		if (actualUser) return;
-
-		const controller = new AbortController();
-		const loadUser = async () => {
-			try {
-				const response = await fetch(`${FETCH_URL}/${userId}`, {
-					signal: controller.signal,
-				});
-				if (!response.ok)
-					throw new Error(
-						`Errore fetch ${response.status}: ${response.text}`,
-					);
-				setRemoteUser({ id: userId, user: await response.json() });
-			} catch (err) {
-				if (err.name !== 'AbortError')
-					setRemoteUser({ id: userId, user: null });
-			}
-		};
-		loadUser();
-	}, [userId, actualUser]);
-
-	const user =
-		actualUser ?? (remoteUser.id === userId ? remoteUser.user : null);
-	const isLoading = !actualUser && remoteUser.id !== userId;
+	const dispatch = useDispatch();
+	const { users, isLoading, isError } = useUsers();
 
 	if (isLoading) {
 		return (
@@ -55,19 +29,20 @@ const UserDetails = ({ users, onDelete }) => {
 		);
 	}
 
-	if (!user) {
+	if (isError) {
 		return (
 			<Container>
-				<Alert variant='warning'>
-					Nessun utente trovato con id <strong>{userId}</strong>.
-					Torna alla <Link to='/users'>Lista utenti</Link>
-				</Alert>
+				<FetchError error={isError} />
 			</Container>
 		);
 	}
 
-	const deleteUser = () => {
-		onDelete(user.id);
+	const user = users.find((user) => String(user.id) === userId);
+
+	if (!user) return <UserNotFound userId={userId} />;
+
+	const handleDelete = () => {
+		dispatch(deleteUsers([user.id]));
 		navigate('/users', { replace: true });
 	};
 
@@ -105,10 +80,16 @@ const UserDetails = ({ users, onDelete }) => {
 							)}
 						</Col>
 					</Row>
+					<Link
+						to={`/users/${user.id}/edit`}
+						className='btn btn-outline-secondary mt-3 me-2'
+					>
+						Modifica utente
+					</Link>
 					<Button
 						variant='outline-danger'
 						className='mt-3 me-2'
-						onClick={deleteUser}
+						onClick={handleDelete}
 					>
 						Elimina utente
 					</Button>

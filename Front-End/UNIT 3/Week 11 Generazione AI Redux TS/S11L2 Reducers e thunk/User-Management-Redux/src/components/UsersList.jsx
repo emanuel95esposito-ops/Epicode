@@ -88,6 +88,7 @@ const UsersList = () => {
 				<Table striped bordered hover responsive>
 					<thead>
 						<tr>
+							<th>Seleziona per eliminare</th>
 							<th>Nome completo</th>
 							<th>Username</th>
 							<th>Email</th>
@@ -97,6 +98,11 @@ const UsersList = () => {
 					<tbody>
 						{filteredUsers.map((user) => (
 							<tr key={user.id}>
+								<Form.Check
+									aria-label={`Seleziona ${user.name}`}
+									checked={checkedIds.includes(user.id)}
+									onChange={() => toggleUser(user.id)}
+								/>
 								<td>{user.name}</td>
 								<td>{user.username}</td>
 								<td>{user.email}</td>
@@ -107,10 +113,19 @@ const UsersList = () => {
 									>
 										Dettagli
 									</Link>
+									<Link
+										to={`/users/${user.id}/edit`}
+										className='btn btn-sm btn-outline-secondary me-2'
+									>
+										Modifica
+									</Link>
 									<Button
 										variant='outline-danger'
 										size='sm'
-										onClick={() => onDelete(user.id)}
+										disabled={isDeleting}
+										onClick={() =>
+											dispatch(deleteUsers([user.id]))
+										}
 									>
 										Elimina
 									</Button>
